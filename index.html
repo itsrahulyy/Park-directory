@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volunteer Directory</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pb: #FF6B35;
+    --tn: #0077B6;
+    --tg: #2D9E60;
+    --bg: #F4F2EE;
+    --surface: #FFFFFF;
+    --text: #1A1A1A;
+    --text-secondary: #6B6B6B;
+    --text-muted: #9B9B9B;
+    --border: #E8E5DF;
+    --border-light: #F0EEE9;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --font: 'DM Sans', sans-serif;
+    --font-heading: 'Inter', sans-serif;
+    --header-bg: #161616;
+    --header-border: rgba(255,255,255,0.06);
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--header-bg);
+    padding: 2rem 2.5rem 1.5rem;
+    position: relative;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -40px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: var(--pb);
+    opacity: 0.08;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 20%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: var(--tg);
+    opacity: 0.06;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  .header-sub {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-ghost {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.8);
+    padding: 8px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.18);
+    color: #fff;
+  }
+
+  .btn-ghost-primary {
+    background: rgba(255,107,53,0.15);
+    border-color: rgba(255,107,53,0.25);
+    color: #FF8A5C;
+  }
+
+  .btn-ghost-primary:hover {
+    background: rgba(255,107,53,0.25);
+    border-color: rgba(255,107,53,0.35);
+    color: #FFA07A;
+  }
+
+  /* ─── STATS ─── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--header-border);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-card.add-park-card {
+    cursor: pointer;
+    transition: all 0.2s;
+    background: rgba(255,255,255,0.07);
+    border-style: dashed;
+    border-color: rgba(255,255,255,0.12);
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .stat-card.add-park-card:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.2);
+  }
+
+  .stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .stat-icon {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .stat-icon svg { width: 14px; height: 14px; }
+
+  .stat-icon.users { background: rgba(255,107,53,0.15); color: #FF8A5C; }
+  .stat-icon.map { background: rgba(0,119,182,0.15); color: #3399CC; }
+  .stat-icon.comm { background: rgba(45,158,96,0.15); color: #4DB87A; }
+  .stat-icon.states { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6); }
+
+  .stat-value {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-change {
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .add-park-icon {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .add-park-text {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ─── CONTROLS ─── */
+  .controls {
+    padding: 1.25rem 2.5rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 10px 14px 10px 40px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font);
+    font-size: 0.88rem;
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .search-box input:focus {
+    border-color: var(--text);
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.04);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+
+  .filter-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .filter-select {
+    padding: 9px 32px 9px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font);
+    font-size: 0.84rem;
+    font-weight: 500;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%236B6B6B' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    min-width: 120px;
+    transition: border-color 0.2s;
+  }
+
+  .filter-select:focus {
+    border-color: var(--text);
+  }
+
+  .btn-reset {
+    padding: 9px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font);
+    font-size: 0.84rem;
+    font-weight: 500;
+    background: var(--surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+
+  .btn-reset:hover {
+    background: var(--bg);
+    border-color: var(--text-muted);
+    color: var(--text);
+  }
+
+  .btn-refresh {
+    padding: 9px 16px;
+    border: 1.5px solid var(--pb);
+    border-radius: var(--radius-sm);
+    font-family: var(--font);
+    font-size: 0.84rem;
+    font-weight: 500;
+    background: var(--pb);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .btn-refresh:hover {
+    opacity: 0.85;
+  }
+  .btn-refresh:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* ─── COUNT BAR ─── */
+  .count-bar {
+    padding: 0.7rem 2.5rem;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  /* ─── GRID ─── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+    padding: 1.5rem 2.5rem 3rem;
+  }
+
+  /* ─── CARD ─── */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    transition: transform 0.18s, box-shadow 0.2s;
+    position: relative;
+    overflow: visible;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .card-pad {
+    padding: 18px 20px 16px;
+  }
+
+  .card-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .avatar {
+    width: 44px; height: 44px;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .av-Punjab { background: #FFE8DF; color: #C04A18; }
+  .av-TamilNadu { background: #D6EAF8; color: #0D5A8A; }
+  .av-Telangana { background: #D5F0E3; color: #1B7040; }
+
+  .card-mid {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .vol-name-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .vol-name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .vol-drop-btn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    width: 22px; height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.15s;
+    flex-shrink: 0;
+    position: relative;
+    padding: 0;
+    font-size: 0.6rem;
+  }
+
+  .vol-drop-btn:hover {
+    background: var(--bg);
+    color: var(--text);
+    border-color: var(--text-muted);
+  }
+
+  .vol-drop-btn svg { width: 10px; height: 10px; }
+
+  .vol-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+    min-width: 210px;
+    z-index: 50;
+    overflow: hidden;
+  }
+
+  .vol-dropdown.open { display: block; }
+
+  .vol-dropdown-header {
+    padding: 10px 14px 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .vol-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    font-size: 0.82rem;
+    color: var(--text);
+    transition: background 0.1s;
+  }
+
+  .vol-dropdown-item:hover { background: var(--bg); }
+
+  .vol-dropdown-item .mini-av {
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 0.65rem;
+    flex-shrink: 0;
+  }
+
+  .vol-dropdown-item .mini-info strong {
+    display: block;
+    font-size: 0.82rem;
+  }
+
+  .vol-dropdown-item .mini-info span {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .vol-phone {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .vol-phone svg { width: 12px; height: 12px; opacity: 0.5; flex-shrink: 0; }
+
+  .vol-location {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .vol-state {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 1px;
+  }
+
+  .card-hr {
+    height: 1px;
+    background: var(--border-light);
+    margin: 0;
+  }
+
+  .card-section {
+    padding: 12px 20px;
+  }
+
+  .park-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+
+  .park-detail:last-child { margin-bottom: 0; }
+
+  .park-detail svg {
+    width: 13px; height: 13px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    opacity: 0.45;
+  }
+
+  .park-detail strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 10px 20px 14px;
+  }
+
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 6px 13px;
+    border-radius: 99px;
+    text-decoration: none;
+    transition: all 0.15s;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font);
+  }
+
+  .btn-action svg { width: 12px; height: 12px; }
+
+  .btn-wa { background: #E8FBF0; color: #1A7A40; border: 1px solid #C6ECD6; }
+  .btn-wa:hover { background: #D5F5E3; }
+  .btn-yt { background: #FFF0F0; color: #B00000; border: 1px solid #FACCCC; }
+  .btn-yt:hover { background: #FFE0E0; }
+  .btn-edit { background: var(--bg); color: var(--text-secondary); border: 1px solid var(--border); }
+  .btn-edit:hover { background: var(--border); color: var(--text); }
+  .btn-add-vol { background: rgba(45,158,96,0.08); color: #1B7040; border: 1px solid #C6ECD6; }
+  .btn-add-vol:hover { background: rgba(45,158,96,0.14); }
+
+  .no-group {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    padding: 6px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+  }
+
+  .no-results {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 1000;
+    padding: 2rem;
+    overflow-y: auto;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.open { display: block; }
+
+  .modal {
+    max-width: 580px;
+    margin: 1.5rem auto;
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .modal h2 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  .modal .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 1.25rem; }
+  .modal .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .modal .form-group.full { grid-column: 1 / -1; }
+  .modal label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+  .modal input, .modal select, .modal textarea {
+    padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    font-family: var(--font); font-size: 0.88rem; background: var(--bg); outline: none;
+    transition: border-color 0.2s;
+  }
+  .modal input:focus, .modal select:focus, .modal textarea:focus { border-color: var(--text); }
+  .modal textarea { resize: vertical; min-height: 54px; }
+
+  .modal-volunteer-entry {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 8px;
+    align-items: end;
+    margin-bottom: 8px;
+    padding: 10px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+  }
+
+  .modal-volunteer-entry .form-group { margin: 0; }
+  .modal-volunteer-entry .form-group label { font-size: 0.75rem; }
+
+  .modal-actions { display: flex; gap: 10px; margin-top: 1.5rem; }
+  .modal-actions .btn {
+    padding: 10px 22px; border-radius: var(--radius-sm); border: none;
+    font-family: var(--font); font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-primary-modal { background: #1A1A1A; color: #fff; }
+  .btn-primary-modal:hover { background: #333; }
+  .btn-secondary-modal { background: var(--bg); color: var(--text); border: 1.5px solid var(--border); }
+  .btn-secondary-modal:hover { background: var(--border); }
+  .btn-danger-modal { background: #E63946; color: #fff; padding: 6px 12px !important; font-size: 0.78rem !important; border-radius: 6px !important; }
+  .btn-danger-modal:hover { background: #C5303D; }
+  .btn-small-modal { padding: 6px 14px !important; font-size: 0.8rem !important; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    header { padding: 1.5rem 1.25rem 1.25rem; }
+    .controls, .count-bar { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .grid { padding: 1rem 1.25rem 2rem; gap: 12px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .header-top { flex-direction: column; gap: 12px; }
+    .header-actions { width: 100%; }
+    .header-actions .btn-ghost { flex: 1; text-align: center; }
+    .filter-group { width: 100%; }
+    .filter-select { flex: 1; min-width: 0; }
+    .search-box { min-width: 100%; }
+    .modal-overlay { padding: 1rem; }
+    .modal { padding: 1.5rem; }
+    .modal .form-grid, .modal-volunteer-entry { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <div class="header-title">Volunteer Directory</div>
+      <div class="header-sub" id="header-subtitle">Loading...</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-ghost btn-ghost-primary" onclick="openAddPark()">+ Add New Park</button>
+      <button class="btn-ghost" onclick="openAdmin()">Dashboard</button>
+    </div>
+  </div>
+
+  <div class="stats-grid" id="stats-grid">
+    <!-- Stats dynamically generated -->
+  </div>
+</header>
+
+<!-- Controls -->
+<div class="controls">
+  <div class="search-box">
+    <span class="search-icon">&#x1F50D;</span>
+    <input type="text" id="search" placeholder="Search name, phone, park, city..." oninput="filter()">
+  </div>
+  <div class="filter-group">
+    <select class="filter-select" id="state-filter" onchange="filter()">
+      <option value="all">All States</option>
+    </select>
+    <select class="filter-select" id="city-filter" onchange="filter()">
+      <option value="all">All Cities</option>
+    </select>
+    <select class="filter-select" id="pincode-filter" onchange="filter()">
+      <option value="all">All Pincodes</option>
+    </select>
+    <button class="btn-reset" onclick="resetFilters()">Reset</button>
+    <button class="btn btn-sm btn-refresh" onclick="syncWithSheet()" title="Push local changes to sheet, then reload from sheet">&#x21BB; Sync</button>
+  </div>
+</div>
+
+<div class="count-bar" id="count"></div>
+<div class="grid" id="grid"></div>
+
+<!-- Add Park Modal -->
+<div class="modal-overlay" id="add-park-modal">
+  <div class="modal">
+    <h2>Add New Park</h2>
+    <form id="add-park-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Park Name *</label>
+          <input type="text" id="park-name" required>
+        </div>
+        <div class="form-group">
+          <label>City *</label>
+          <input type="text" id="park-city" required>
+        </div>
+        <div class="form-group">
+          <label>State *</label>
+          <select id="park-state" required>
+            <option value="">Select</option>
+            <option value="Punjab">Punjab</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="Telangana">Telangana</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>PIN Code</label>
+          <input type="text" id="park-pin">
+        </div>
+        <div class="form-group full">
+          <label>Meet Point</label>
+          <textarea id="park-meet"></textarea>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp Group Link</label>
+          <input type="url" id="park-wa">
+        </div>
+        <div class="form-group">
+          <label>YouTube Video Link</label>
+          <input type="url" id="park-yt">
+        </div>
+      </div>
+      <div style="margin-bottom:0.5rem;font-weight:600;font-size:0.85rem;color:var(--text-secondary);">Volunteers</div>
+      <div id="modal-volunteers">
+        <div class="modal-volunteer-entry" data-index="0">
+          <div class="form-group">
+            <label>Name *</label>
+            <input type="text" class="mv-name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone *</label>
+            <input type="tel" class="mv-phone" required>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-secondary-modal btn-small-modal" onclick="addModalVolunteer()" style="margin-top:0.5rem;">+ Add Another Volunteer</button>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary-modal">Create Park</button>
+        <button type="button" class="btn btn-secondary-modal" onclick="closeAddPark()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Park Modal -->
+<div class="modal-overlay" id="edit-park-modal">
+  <div class="modal">
+    <h2>Edit Park</h2>
+    <form id="edit-park-form">
+      <input type="hidden" id="edit-park-key">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Park Name *</label>
+          <input type="text" id="edit-park-name" required>
+        </div>
+        <div class="form-group">
+          <label>City *</label>
+          <input type="text" id="edit-park-city" required>
+        </div>
+        <div class="form-group">
+          <label>State *</label>
+          <select id="edit-park-state" required>
+            <option value="">Select</option>
+            <option value="Punjab">Punjab</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="Telangana">Telangana</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>PIN Code</label>
+          <input type="text" id="edit-park-pin">
+        </div>
+        <div class="form-group full">
+          <label>Meet Point</label>
+          <textarea id="edit-park-meet"></textarea>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp Group Link</label>
+          <input type="url" id="edit-park-wa">
+        </div>
+        <div class="form-group">
+          <label>YouTube Video Link</label>
+          <input type="url" id="edit-park-yt">
+        </div>
+      </div>
+      <div style="margin-bottom:0.5rem;font-weight:600;font-size:0.85rem;color:var(--text-secondary);">Volunteers</div>
+      <div id="edit-volunteers-container"></div>
+      <button type="button" class="btn btn-secondary-modal btn-small-modal" onclick="addEditVolunteerEntry()" style="margin-top:0.5rem;">+ Add Another Volunteer</button>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary-modal">Save Changes</button>
+        <button type="button" class="btn btn-secondary-modal" onclick="closeEditPark()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbyvUTafivhLgCqWoTSeroEpJYaxM8IfK96au6rodKCd4OfjC9VIkOj6HfmPXxGqdGYSpQ/exec';
+
+let volunteersData = [];
+let activeStateFilter = 'all';
+let activeCityFilter = 'all';
+let activePincodeFilter = 'all';
+
+const initialVolunteers = [
+  {name:"CHIRANJIV GOEL",phone:"9876600904",park:"Public Park Sector 48A",city:"Chandigarh",state:"Punjab",pin:"160047",meet:"Meet point - open space near the snake ladder",wa:"https://chat.whatsapp.com/LGi1E8qRIyIFX9P1xfjWyg",yt:"https://www.youtube.com/watch?v=bKESdLezb2s"},
+  {name:"Aashi Verma",phone:"8968300999",park:"Rose Garden",city:"Ludhiana",state:"Punjab",pin:"141001",meet:"Meet Point - Near the Pole",wa:"https://chat.whatsapp.com/C5Bvtck5ncD2J2RCUZw04F",yt:"https://www.youtube.com/watch?v=7ZXxwzUZ86Q"},
+  {name:"Harinder Kaur",phone:"9779065016",park:"Bougainvillea Garden",city:"Mohali / Rupnagar",state:"Punjab",pin:"160059",meet:"Meet point - Open space near the trees",wa:"https://chat.whatsapp.com/FC7jdInbZdxGnXmrFcv3tu",yt:"https://youtube.com/watch?v=e5MGILRS76o"},
+  {name:"Anita Sharma",phone:"9878136897",park:"Bougainvillea Garden",city:"Mohali / Rupnagar",state:"Punjab",pin:"160059",meet:"",wa:"https://chat.whatsapp.com/FC7jdInbZdxGnXmrFcv3tu",yt:""},
+  {name:"Bhagavathi Hari",phone:"9003271996",park:"Namma Hosur Park",city:"Hosur",state:"Tamil Nadu",pin:"635109",meet:"Meet Point under the shade",wa:"",yt:"https://www.youtube.com/watch?v=nUyQT4Bs7U0"},
+  {name:"Nirmala V",phone:"9790925994",park:"OSR Mini Park",city:"Perungudi Chennai",state:"Tamil Nadu",pin:"600096",meet:"Meet Point near the tree",wa:"https://chat.whatsapp.com/K0AmXW8p6wuB6ymKBl4O68",yt:"https://www.youtube.com/watch?v=hf2HN4UIljk"},
+  {name:"V SWARNAMALA",phone:"7904302797",park:"Dr. Natesan Park",city:"Chennai",state:"Tamil Nadu",pin:"600017",meet:"Meet Point - Under the shade",wa:"https://chat.whatsapp.com/HkK6WfQlgYBDKHRzXx7yzU",yt:"https://www.youtube.com/watch?v=GOAzE554FpE"},
+  {name:"Chitra",phone:"9789638352",park:"Dr. Natesan Park",city:"Chennai",state:"Tamil Nadu",pin:"600017",meet:"",wa:"https://chat.whatsapp.com/HkK6WfQlgYBDKHRzXx7yzU",yt:""},
+  {name:"Chitra N",phone:"9994051889",park:"Voltas Colony Park",city:"Chennai",state:"Tamil Nadu",pin:"600061",meet:"Meet Point Open space",wa:"https://chat.whatsapp.com/G68kziFbXak39nsVy6aZCp",yt:"https://youtu.be/BIpRr4hzix8"},
+  {name:"Shanmuga priya",phone:"7338807004",park:"Velankanni Park",city:"Chennai",state:"Tamil Nadu",pin:"600117",meet:"Meet Point near the green gym",wa:"https://chat.whatsapp.com/invite/Jl7BJXtlTmKBNfpfY9UmeX",yt:"https://www.youtube.com/watch?v=GRrWROLXn_U"},
+  {name:"Sujatha prakash",phone:"9698990456",park:"Nedunchezhiyan Park",city:"Chennai",state:"Tamil Nadu",pin:"600119",meet:"Meet point - Open space opposite to red chairs",wa:"https://chat.whatsapp.com/BvOVGlQuX3zLYOPkoh7T3v",yt:"https://www.youtube.com/watch?v=bE638Zgtonc"},
+  {name:"Suganya Badri",phone:"9962042407",park:"Anna Nagar Park (Tower Park)",city:"Chennai",state:"Tamil Nadu",pin:"600040",meet:"Meet Point Under the skating small stadium",wa:"https://chat.whatsapp.com/LE0lcZ4Rg3n6h66VDGmKiD",yt:"https://www.youtube.com/watch?v=f5ICS583KOM"},
+  {name:"Vijayalakshmi Mohan",phone:"9941449442",park:"Anna Nagar Park (Tower Park)",city:"Chennai",state:"Tamil Nadu",pin:"600040",meet:"",wa:"https://chat.whatsapp.com/LE0lcZ4Rg3n6h66VDGmKiD",yt:""},
+  {name:"C Ravindran",phone:"8939476102",park:"Chennai Corporation Park, Jeyachandran Nagar",city:"Chennai",state:"Tamil Nadu",pin:"600100",meet:"Meet Point - Open space",wa:"https://chat.whatsapp.com/HKmSjvzqp1FBzwHsflW3hs",yt:"https://www.youtube.com/watch?v=I8XPGeJqL2s"},
+  {name:"Parvathy",phone:"9443990265",park:"Chennai Corporation Park",city:"Chennai",state:"Tamil Nadu",pin:"600012",meet:"Meet Point - Open Space opposite to kids play area",wa:"",yt:"https://www.youtube.com/watch?v=RXRBP8VUiXw"},
+  {name:"Jyothi R",phone:"9900465000",park:"Forum Vijaya Mall Public Park",city:"Chennai",state:"Tamil Nadu",pin:"600026",meet:"Meet point In yoga zone",wa:"https://chat.whatsapp.com/JL6DKG2enDEDtgVakCvUKI",yt:"https://www.youtube.com/watch?v=fatUA6fiBnk"},
+  {name:"Latha ji",phone:"9940197421",park:"Elango Nagar Park near Ram Nagar",city:"Chennai",state:"Tamil Nadu",pin:"600050",meet:"Meet Point Basket Ball Court",wa:"https://chat.whatsapp.com/JMDupN0hYzI8qYJGC5amom",yt:"https://www.youtube.com/watch?v=5W-Jzfp11ok"},
+  {name:"Ajitha sridhar",phone:"9940099496",park:"Jeeva Park",city:"Chennai",state:"Tamil Nadu",pin:"600017",meet:"Meet Point Near the yellow chairs open space",wa:"https://chat.whatsapp.com/LXU37Sdquc4I2Po4LUDpxD",yt:"https://www.youtube.com/watch?v=qlb7UUA84NQ"},
+  {name:"Remadevi",phone:"9176324942",park:"VGP Selva Nagar Park 2",city:"Chennai",state:"Tamil Nadu",pin:"600042",meet:"Meet Point front of the gate",wa:"https://chat.whatsapp.com/KkwoznRLn8vFWvV1UT8WQo",yt:"https://www.youtube.com/watch?v=mAMaMT1XhXI"},
+  {name:"S. VIJAYARANI",phone:"9600106910",park:"Thiruverkadu Corporation Park",city:"Chennai",state:"Tamil Nadu",pin:"600077",meet:"Meetup Point Open Space Near The Chairs",wa:"https://chat.whatsapp.com/GvJlPSZamWAFg3xtnRHzE2",yt:"https://www.youtube.com/watch?v=gdgJ0FIb_0w"},
+  {name:"Jyotsna Nichani",phone:"9786515909",park:"Kumaraswamy Park (Back Entrance)",city:"Coimbatore",state:"Tamil Nadu",pin:"641002",meet:"Meet Point Near the Gorilla Statue",wa:"",yt:"https://www.youtube.com/watch?v=S09COq_A--M"},
+  {name:"Kavitha Kutuva",phone:"7893037290",park:"Kumaraswamy Park and Lake",city:"Coimbatore",state:"Tamil Nadu",pin:"641039",meet:"",wa:"https://chat.whatsapp.com/EUNErL0XQWH1ar8goi1iFO",yt:""},
+  {name:"Subramania Siva",phone:"9442215014",park:"Bharathi Park",city:"Coimbatore",state:"Tamil Nadu",pin:"641043",meet:"Meet Point Right side Setting Chairs Open space",wa:"",yt:"https://www.youtube.com/watch?v=L8-SubBal58"},
+  {name:"Sriranjini Jeevanna",phone:"8220857706",park:"Science Park",city:"Tiruchirappalli",state:"Tamil Nadu",pin:"620017",meet:"Meet point - Near the pole",wa:"https://chat.whatsapp.com/invite/ImVaOK8osRa1Un1cbPcw00",yt:"https://www.youtube.com/watch?v=J9xPEuouzYA"},
+  {name:"Pooja Bafna",phone:"9948602894",park:"GHMC Public Park",city:"Hyderabad",state:"Telangana",pin:"500003",meet:"Meet point Near The Atal Bihari statue",wa:"https://chat.whatsapp.com/JDUjxWS79w4B1PFU1yz7Hv",yt:"https://www.youtube.com/watch?v=eBSMuX6CSK4"},
+  {name:"Surya bharadwaj",phone:"9866938844",park:"SCB Public Garden",city:"Hyderabad",state:"Telangana",pin:"500010",meet:"Meet point Under the shade",wa:"https://chat.whatsapp.com/invite/Drww0U03RXvAZ0WpHlA5Kc",yt:"https://www.youtube.com/watch?v=b-n7wQtqbTc"},
+  {name:"Beena Vennavalli",phone:"8466889740",park:"East Maredpally Park (EMWA)",city:"Hyderabad",state:"Telangana",pin:"500026",meet:"Meet Point near the setting chairs open space",wa:"https://chat.whatsapp.com/invite/CQxOTeXCVC9EGwGWjqHRPm",yt:"https://www.youtube.com/watch?v=Df0_BDa1zRA"},
+  {name:"Poornima rao",phone:"7893647878",park:"East Maredpally Park",city:"Hyderabad",state:"Telangana",pin:"500026",meet:"",wa:"https://chat.whatsapp.com/invite/CQxOTeXCVC9EGwGWjqHRPm",yt:""},
+  {name:"K. Rama Krishna",phone:"7032405802",park:"Patelkunta HMDA Park",city:"Hyderabad",state:"Telangana",pin:"500072",meet:"Kukatpally park | Meet Point - Open Space",wa:"https://chat.whatsapp.com/CiWyuICzTAjFn7xR0lXtIE",yt:"https://www.youtube.com/watch?v=0yM_F406pQY"},
+  {name:"Sharada Prabhakar",phone:"9666696454",park:"Dr. G.S. Melkote Park",city:"Hyderabad",state:"Telangana",pin:"500029",meet:"Meet Point open stage",wa:"https://chat.whatsapp.com/CohlFhkyBZGDJIoircny8j",yt:"https://www.youtube.com/watch?v=-CJIV91AQBc"},
+  {name:"MUKKASA DEEPIKA",phone:"9848057378",park:"Chitra Layout Park",city:"Hyderabad",state:"Telangana",pin:"500074",meet:"Meet Point Left side of the gate",wa:"https://chat.whatsapp.com/DvKJZVwZUBrHKoYvXBSjTW",yt:"https://www.youtube.com/watch?v=UX7KDysefxY"},
+  {name:"Bhuvana",phone:"8939733269",park:"Jayashankar Park",city:"Hyderabad",state:"Telangana",pin:"500050",meet:"Meet Point On the stage",wa:"https://chat.whatsapp.com/HTObAOkp7cr3Y5nKVpVlTQ",yt:"https://www.youtube.com/watch?v=jw_rbIUGI6o"},
+  {name:"Spandanaraj",phone:"8008531951",park:"Telecom Nagar GHMC Park",city:"Hyderabad",state:"Telangana",pin:"500032",meet:"Meetpoint - near open space under the trees",wa:"https://chat.whatsapp.com/CfZaT27FpR1EuhKMvdiCUa",yt:"https://www.youtube.com/watch?v=O1vF7kBvhXs"},
+  {name:"Bhyravanath",phone:"9849502797",park:"Swami Vivekananda Park",city:"Hyderabad",state:"Telangana",pin:"500070",meet:"Meet point Near the chairs Open Space",wa:"https://chat.whatsapp.com/GrGbBthRPBKFGRXjrTYYsD",yt:"https://www.youtube.com/watch?v=9KOFYrU0rgk"},
+  {name:"SrG",phone:"9440388436",park:"Srila Garden",city:"Hyderabad",state:"Telangana",pin:"500049",meet:"Meetpoint near flag poll",wa:"https://chat.whatsapp.com/KPprQYI5MjnHd5lRkM25kB",yt:"https://www.youtube.com/watch?v=1NnFiCiy0d8"},
+  {name:"Anitha Gali",phone:"9676343456",park:"Patelkunta HMDA Park",city:"Hyderabad",state:"Telangana",pin:"500072",meet:"Kukatpally park | Meet Point - Open Space",wa:"https://chat.whatsapp.com/CiWyuICzTAjFn7xR0lXtIE",yt:"https://www.youtube.com/watch?v=0yM_F406pQY"},
+  {name:"Ravali",phone:"7569352025",park:"Netaji Park",city:"Hyderabad",state:"Telangana",pin:"500089",meet:"Meet Point Near the Setting Chairs",wa:"",yt:"https://www.youtube.com/watch?v=g72wbQk4HzY"},
+  {name:"Ajita Bhargavi Lakka",phone:"9440733279",park:"Indira Park",city:"Hyderabad",state:"Telangana",pin:"500080",meet:"Meet Point open space near chairs",wa:"",yt:"https://www.youtube.com/watch?v=Y4O-RKcm3vI"},
+  {name:"Sairindhry",phone:"8374468741",park:"Rock Garden",city:"Hyderabad",state:"Telangana",pin:"500049",meet:"Meet point open space at the end",wa:"",yt:"https://www.youtube.com/watch?v=TihLZS5LJv0"},
+  {name:"Sabitha Puppala",phone:"9885801206",park:"Gulmohar Park",city:"Hyderabad",state:"Telangana",pin:"500019",meet:"Meet Point - Open space near elephant statue",wa:"https://chat.whatsapp.com/ID4eZaFyx2h6qci8ZBI7vX",yt:"https://www.youtube.com/watch?v=9GskTZkn3Ws"},
+  {name:"Leena ji",phone:"6281421796",park:"GR Reddy Park",city:"Hyderabad",state:"Telangana",pin:"500103",meet:"Meet Point Near the coconut trees",wa:"",yt:"https://www.youtube.com/watch?v=yCHoxbm7eE0"},
+  {name:"Pavani",phone:"7032612329",park:"G.R. Reddy Park",city:"Hyderabad",state:"Telangana",pin:"",meet:"",wa:"",yt:""},
+];
+
+// ─── HELPERS ───
+function initials(n) {
+  return n.trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+}
+
+function stateKey(s) {
+  return s.replace(/\s+/g,'');
+}
+
+function svgIcon(name) {
+  const icons = {
+    phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+    park: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+    meet: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+    wa: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.961.535 3.795 1.464 5.372L2 22l4.778-1.447A9.956 9.956 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 11.999 2zm.001 18a7.96 7.96 0 0 1-4.242-1.22l-.302-.18-3.148.954.954-3.073-.197-.315A7.986 7.986 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>`,
+    yt: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>`,
+    user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+    dots: `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>`,
+    edit: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
+    plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+    users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+    mapPin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+    chevronDown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
+  };
+  return icons[name] || '';
+}
+
+// ─── GROUP ───
+function groupByPark(volunteers) {
+  const grouped = {};
+  volunteers.forEach(v => {
+    const key = `${v.park}|${v.city}|${v.state}`;
+    if (!grouped[key]) {
+      grouped[key] = { park: v.park, city: v.city, state: v.state, pin: v.pin, meet: v.meet, wa: v.wa, yt: v.yt, volunteers: [] };
+    }
+    grouped[key].volunteers.push({ name: v.name, phone: v.phone });
+  });
+  return Object.values(grouped);
+}
+
+// ─── RENDER CARD ───
+function renderCard(parkData) {
+  const sk = stateKey(parkData.state);
+  const vc = parkData.volunteers.length;
+  const pv = parkData.volunteers[0];
+  const menuId = 'm' + Math.random().toString(36).slice(2,8);
+
+  const volDropdown = vc > 1 ? `
+    <button class="vol-drop-btn" onclick="event.stopPropagation();toggleVolMenu(this)" title="All volunteers">${svgIcon('chevronDown')}</button>
+    <div class="vol-dropdown" id="${menuId}">
+      <div class="vol-dropdown-header">${vc} Volunteers at this park</div>
+      ${parkData.volunteers.map(v => `
+        <div class="vol-dropdown-item">
+          <div class="mini-av" style="background:${sk === 'Punjab' ? '#FFE8DF' : sk === 'TamilNadu' ? '#D6EAF8' : '#D5F0E3'};color:${sk === 'Punjab' ? '#C04A18' : sk === 'TamilNadu' ? '#0D5A8A' : '#1B7040'}">${initials(v.name)}</div>
+          <div class="mini-info"><strong>${v.name}</strong><span>${v.phone}</span></div>
+        </div>
+      `).join('')}
+    </div>` : '';
+
+  return `<div class="card">
+    <div class="card-pad">
+      <div class="card-row">
+        <div class="avatar av-${sk}">${initials(pv.name)}</div>
+        <div class="card-mid">
+          <div class="vol-name-row">
+            <span class="vol-name">${pv.name}</span>
+            ${volDropdown}
+          </div>
+          <div class="vol-phone">${svgIcon('phone')} ${pv.phone}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-hr"></div>
+
+    <div class="card-section">
+      <div class="park-detail">${svgIcon('mapPin')} <strong>${parkData.park}</strong></div>
+      <div class="vol-location" style="margin-top:6px;">${parkData.state}${parkData.pin ? ' - ' + parkData.pin : ''}${parkData.city ? ' &middot; ' + parkData.city : ''}</div>
+      ${parkData.meet ? `<div class="park-detail" style="margin-top:8px;">${svgIcon('meet')} <span>${parkData.meet}</span></div>` : ''}
+    </div>
+
+    <div class="card-hr"></div>
+
+    <div class="card-actions">
+      ${parkData.wa ? `<a class="btn-action btn-wa" href="${parkData.wa}" target="_blank">${svgIcon('wa')} WhatsApp</a>` : `<span class="no-group">No WA group</span>`}
+      ${parkData.yt ? `<a class="btn-action btn-yt" href="${parkData.yt}" target="_blank">${svgIcon('yt')} Video</a>` : ''}
+    </div>
+    <div class="card-actions" style="padding-top:0;">
+      <button class="btn-action btn-edit" onclick="openEditPark('${parkData.park.replace(/'/g, "\\'")}', '${parkData.city}', '${parkData.state}')">${svgIcon('edit')} Edit Info</button>
+      <button class="btn-action btn-add-vol" onclick="alert('Add volunteer to ${parkData.park.replace(/'/g, "\\'")}')">${svgIcon('plus')} + Add Vol</button>
+    </div>
+  </div>`;
+}
+
+// ─── VOLUNTEER DROPDOWN TOGGLE ───
+function toggleVolMenu(btn) {
+  const menu = btn.nextElementSibling;
+  const open = menu && menu.classList.contains('open');
+  document.querySelectorAll('.vol-dropdown.open').forEach(m => m.classList.remove('open'));
+  if (menu && !open) menu.classList.add('open');
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.vol-drop-btn') && !e.target.closest('.vol-dropdown')) {
+    document.querySelectorAll('.vol-dropdown.open').forEach(m => m.classList.remove('open'));
+  }
+});
+
+// ─── STATS ───
+function calculateStats(volunteers) {
+  const stats = { totalVolunteers: volunteers.length, totalParks: 0, totalCommunities: 0, statesCount: 0, states: {}, cities: {} };
+  const uniqueParks = new Set();
+  const uniqueCommunities = new Set();
+  const uniqueStates = new Set();
+  volunteers.forEach(v => {
+    const parkKey = `${v.park}|${v.city}|${v.state}`;
+    uniqueParks.add(parkKey);
+    uniqueCommunities.add(`${v.city}|${v.state}`);
+    uniqueStates.add(v.state);
+    if (!stats.states[v.state]) { stats.states[v.state] = { volunteers: 0, parks: new Set(), cities: new Set() }; }
+    stats.states[v.state].volunteers++;
+    stats.states[v.state].parks.add(parkKey);
+    stats.states[v.state].cities.add(v.city);
+    const cityKey = `${v.city}, ${v.state}`;
+    if (!stats.cities[cityKey]) { stats.cities[cityKey] = { volunteers: 0, parks: new Set() }; }
+    stats.cities[cityKey].volunteers++;
+    stats.cities[cityKey].parks.add(parkKey);
+  });
+  stats.totalParks = uniqueParks.size;
+  stats.totalCommunities = uniqueCommunities.size;
+  stats.statesCount = uniqueStates.size;
+  return stats;
+}
+
+function renderStats(stats) {
+  return `
+    <div class="stat-card">
+      <div class="stat-top">
+        <span class="stat-label">Total Volunteers</span>
+        <div class="stat-icon users">${svgIcon('users')}</div>
+      </div>
+      <div class="stat-value">${stats.totalVolunteers}</div>
+      <div class="stat-change">Across all states</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top">
+        <span class="stat-label">Total Parks</span>
+        <div class="stat-icon map">${svgIcon('mapPin')}</div>
+      </div>
+      <div class="stat-value">${stats.totalParks}</div>
+      <div class="stat-change">Active locations</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top">
+        <span class="stat-label">Communities</span>
+        <div class="stat-icon comm">${svgIcon('users')}</div>
+      </div>
+      <div class="stat-value">${stats.totalCommunities}</div>
+      <div class="stat-change">City-state groups</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top">
+        <span class="stat-label">States</span>
+        <div class="stat-icon states">${svgIcon('mapPin')}</div>
+      </div>
+      <div class="stat-value">${stats.statesCount}</div>
+      <div class="stat-change">Regions active</div>
+    </div>
+  `;
+}
+
+// ─── FILTERS ───
+function updateFilters(volunteers) {
+  const states = [...new Set(volunteers.map(v => v.state))].sort();
+  const cities = [...new Set(volunteers.map(v => `${v.city}|${v.state}`))].sort((a, b) => a.localeCompare(b));
+  const pincodes = [...new Set(volunteers.map(v => v.pin).filter(Boolean))].sort();
+
+  const stateSel = document.getElementById('state-filter');
+  stateSel.innerHTML = '<option value="all">All States</option>' + states.map(s => `<option value="${s}">${s}</option>`).join('');
+
+  const citySel = document.getElementById('city-filter');
+  citySel.innerHTML = '<option value="all">All Cities</option>' + cities.map(c => {
+    const [cn, st] = c.split('|');
+    return `<option value="${c}">${cn}, ${st}</option>`;
+  }).join('');
+
+  const pinSel = document.getElementById('pincode-filter');
+  pinSel.innerHTML = '<option value="all">All Pincodes</option>' + pincodes.map(p => `<option value="${p}">${p}</option>`).join('');
+
+  stateSel.value = activeStateFilter === 'all' ? 'all' : states.includes(activeStateFilter) ? activeStateFilter : 'all';
+  citySel.value = activeCityFilter === 'all' ? 'all' : cities.includes(activeCityFilter) ? activeCityFilter : 'all';
+  pinSel.value = activePincodeFilter === 'all' ? 'all' : pincodes.includes(activePincodeFilter) ? activePincodeFilter : 'all';
+}
+
+function resetFilters() {
+  activeStateFilter = 'all';
+  activeCityFilter = 'all';
+  activePincodeFilter = 'all';
+  document.getElementById('search').value = '';
+  updateFilters(volunteersData);
+  filter();
+}
+
+function filter() {
+  const q = document.getElementById('search').value.toLowerCase();
+  activeStateFilter = document.getElementById('state-filter').value;
+  activeCityFilter = document.getElementById('city-filter').value;
+  activePincodeFilter = document.getElementById('pincode-filter').value;
+
+  const filtered = volunteersData.filter(v => {
+    const stateMatch = activeStateFilter === 'all' || v.state === activeStateFilter;
+    const cityMatch = activeCityFilter === 'all' || activeCityFilter === `${v.city}|${v.state}`;
+    const pincodeMatch = activePincodeFilter === 'all' || v.pin === activePincodeFilter;
+    const textMatch = !q ||
+      v.name.toLowerCase().includes(q) ||
+      v.city.toLowerCase().includes(q) ||
+      v.park.toLowerCase().includes(q) ||
+      v.phone.includes(q) ||
+      v.state.toLowerCase().includes(q);
+    return stateMatch && cityMatch && pincodeMatch && textMatch;
+  });
+
+  const groupedParks = groupByPark(filtered);
+  document.getElementById('count').textContent = `Showing ${filtered.length} volunteers in ${groupedParks.length} parks`;
+  document.getElementById('grid').innerHTML = groupedParks.length
+    ? groupedParks.map(renderCard).join('')
+    : `<div class="no-results">No volunteers found matching your filters.</div>`;
+}
+
+// ─── KEY MAPPING (no redeploy needed) ───
+const sheetKeyToFrontend = {
+  'Name': 'name', 'Phone': 'phone', 'Park Name': 'park',
+  'City': 'city', 'State': 'state', 'Pincode': 'pin',
+  'Meet Point Description': 'meet', 'WhatsApp Group': 'wa', 'YouTube Link': 'yt'
+};
+const frontendKeyToSave = {
+  name: 'name', phone: 'phone', park: 'park', city: 'city', state: 'state',
+  pin: 'pincode', meet: 'Meet Point Description', wa: 'WhatsApp Group', yt: 'YouTube Link'
+};
+
+function mapSheetKeysToFrontend(arr) {
+  return arr.map(row => {
+    const obj = {};
+    Object.keys(sheetKeyToFrontend).forEach(sheetKey => {
+      obj[sheetKeyToFrontend[sheetKey]] = row[sheetKey] || '';
+    });
+    return obj;
+  });
+}
+
+function mapFrontendKeysToSave(arr) {
+  return arr.map(row => {
+    const obj = {};
+    Object.keys(frontendKeyToSave).forEach(fk => {
+      obj[frontendKeyToSave[fk]] = row[fk] || '';
+    });
+    return obj;
+  });
+}
+
+// ─── INIT ───
+function loadFromSheet() {
+  const btn = document.querySelector('.btn-refresh');
+  if (btn) { btn.disabled = true; btn.textContent = '\u21BB Syncing...'; }
+  if (!SHEET_API_URL || SHEET_API_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+    volunteersData = initialVolunteers;
+    init();
+      if (btn) { btn.disabled = false; btn.textContent = '\u21BB Sync'; }
+      return;
+    }
+    fetch(SHEET_API_URL + '?action=getData')
+      .then(res => res.json())
+      .then(data => {
+        if (data.volunteers && data.volunteers.length > 0) {
+          volunteersData = mapSheetKeysToFrontend(data.volunteers);
+        } else { volunteersData = initialVolunteers; }
+        init();
+        if (btn) { btn.disabled = false; btn.textContent = '\u21BB Sync'; }
+      })
+      .catch(() => { volunteersData = initialVolunteers; init(); if (btn) { btn.disabled = false; btn.textContent = '\u21BB Sync'; } });
+}
+
+function init() {
+  const stats = calculateStats(volunteersData);
+  document.getElementById('stats-grid').innerHTML = renderStats(stats);
+  document.getElementById('header-subtitle').textContent = `${stats.totalVolunteers} volunteers &middot; ${stats.totalParks} parks &middot; ${stats.totalCommunities} communities`;
+  updateFilters(volunteersData);
+  filter();
+}
+
+// ─── MODAL ───
+let modalVolunteerCount = 1;
+
+function openAddPark() {
+  document.getElementById('add-park-modal').classList.add('open');
+}
+
+function closeAddPark() {
+  document.getElementById('add-park-modal').classList.remove('open');
+}
+
+function addModalVolunteer() {
+  const container = document.getElementById('modal-volunteers');
+  const entry = document.createElement('div');
+  entry.className = 'modal-volunteer-entry';
+  entry.dataset.index = modalVolunteerCount;
+  entry.innerHTML = `
+    <div class="form-group"><label>Name *</label><input type="text" class="mv-name" required></div>
+    <div class="form-group"><label>Phone *</label><input type="tel" class="mv-phone" required></div>
+    <button type="button" class="btn btn-danger-modal" onclick="this.parentElement.remove()">Remove</button>`;
+  container.appendChild(entry);
+  modalVolunteerCount++;
+}
+
+document.getElementById('add-park-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const parkData = {
+    park: document.getElementById('park-name').value,
+    city: document.getElementById('park-city').value,
+    state: document.getElementById('park-state').value,
+    pin: document.getElementById('park-pin').value,
+    meet: document.getElementById('park-meet').value,
+    wa: document.getElementById('park-wa').value,
+    yt: document.getElementById('park-yt').value
+  };
+  const entries = document.querySelectorAll('#modal-volunteers .modal-volunteer-entry');
+  const volunteers = Array.from(entries).map(entry => ({
+    name: entry.querySelector('.mv-name').value,
+    phone: entry.querySelector('.mv-phone').value
+  })).filter(v => v.name && v.phone);
+  if (volunteers.length === 0) { alert('Add at least one volunteer'); return; }
+  volunteers.forEach(v => { volunteersData.push({...parkData, name: v.name, phone: v.phone}); });
+  saveToSheet().then(() => {
+    init();
+    closeAddPark();
+  });
+  document.getElementById('add-park-form').reset();
+  document.getElementById('modal-volunteers').innerHTML = `
+    <div class="modal-volunteer-entry" data-index="0">
+      <div class="form-group"><label>Name *</label><input type="text" class="mv-name" required></div>
+      <div class="form-group"><label>Phone *</label><input type="tel" class="mv-phone" required></div>
+    </div>`;
+  modalVolunteerCount = 1;
+});
+
+function openEditPark(parkName, city, state) {
+  const parks = groupByPark(volunteersData);
+  const park = parks.find(p => p.park === parkName && p.city === city && p.state === state);
+  if (!park) { alert('Park not found'); return; }
+
+  const key = `${parkName}|${city}|${state}`;
+  document.getElementById('edit-park-key').value = key;
+  document.getElementById('edit-park-name').value = park.park;
+  document.getElementById('edit-park-city').value = park.city;
+  document.getElementById('edit-park-state').value = park.state;
+  document.getElementById('edit-park-pin').value = park.pin || '';
+  document.getElementById('edit-park-meet').value = park.meet || '';
+  document.getElementById('edit-park-wa').value = park.wa || '';
+  document.getElementById('edit-park-yt').value = park.yt || '';
+
+  const container = document.getElementById('edit-volunteers-container');
+  container.innerHTML = park.volunteers.map((v, i) => `
+    <div class="modal-volunteer-entry" data-edit-idx="${i}">
+      <div class="form-group"><label>Name *</label><input type="text" class="ev-name" value="${v.name.replace(/"/g,'&quot;')}" required></div>
+      <div class="form-group"><label>Phone *</label><input type="tel" class="ev-phone" value="${v.phone}" required></div>
+      <button type="button" class="btn btn-danger-modal" onclick="this.closest('.modal-volunteer-entry').remove()">Remove</button>
+    </div>
+  `).join('');
+
+  document.getElementById('edit-park-modal').classList.add('open');
+}
+
+function closeEditPark() {
+  document.getElementById('edit-park-modal').classList.remove('open');
+}
+
+function addEditVolunteerEntry() {
+  const container = document.getElementById('edit-volunteers-container');
+  const entry = document.createElement('div');
+  entry.className = 'modal-volunteer-entry';
+  entry.innerHTML = `
+    <div class="form-group"><label>Name *</label><input type="text" class="ev-name" required></div>
+    <div class="form-group"><label>Phone *</label><input type="tel" class="ev-phone" required></div>
+    <button type="button" class="btn btn-danger-modal" onclick="this.parentElement.remove()">Remove</button>`;
+  container.appendChild(entry);
+}
+
+document.getElementById('edit-park-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const key = document.getElementById('edit-park-key').value;
+  const [oldPark, oldCity, oldState] = key.split('|');
+
+  const newParkData = {
+    park: document.getElementById('edit-park-name').value,
+    city: document.getElementById('edit-park-city').value,
+    state: document.getElementById('edit-park-state').value,
+    pin: document.getElementById('edit-park-pin').value,
+    meet: document.getElementById('edit-park-meet').value,
+    wa: document.getElementById('edit-park-wa').value,
+    yt: document.getElementById('edit-park-yt').value
+  };
+
+  const entries = document.querySelectorAll('#edit-volunteers-container .modal-volunteer-entry');
+  const volunteers = Array.from(entries).map(entry => ({
+    name: entry.querySelector('.ev-name').value,
+    phone: entry.querySelector('.ev-phone').value
+  })).filter(v => v.name && v.phone);
+
+  if (volunteers.length === 0) { alert('At least one volunteer required'); return; }
+
+  // Remove old entries, add updated ones
+  volunteersData = volunteersData.filter(v => !(v.park === oldPark && v.city === oldCity && v.state === oldState));
+  volunteers.forEach(v => { volunteersData.push({...newParkData, name: v.name, phone: v.phone}); });
+
+  // Save to sheet if configured
+  await saveToSheet();
+
+  closeEditPark();
+  init();
+});
+
+async function saveToSheet() {
+  if (!SHEET_API_URL || SHEET_API_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') return;
+  try {
+    await fetch(SHEET_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'saveData', volunteers: mapFrontendKeysToSave(volunteersData) })
+    });
+  } catch (err) { console.error('Sheet save failed:', err); }
+}
+
+async function syncWithSheet() {
+  const btn = document.querySelector('.btn-refresh');
+  if (btn) { btn.disabled = true; btn.textContent = '\u21BB Syncing...'; }
+  await saveToSheet();
+  loadFromSheet();
+}
+
+function openAdmin() {
+  window.location.href = 'admin.html';
+}
+
+loadFromSheet();
+</script>
+
+</body>
+</html>
